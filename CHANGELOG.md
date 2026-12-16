@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.1 (2026-12-17)
+- Your DLC: `cosmicinvasion/dlccheck/ci-dlccheck.exe` / `ci-dlccheck-linux`, run once on your PC with Steam, writes
+  `ci-dlc.txt` with the DLC your Steam account owns; copied into `gamedata/`, the port unlocks those (Cyclops & The
+  Thing, The Siege of Castle Doom). Without it the DLC stays locked.
+- Updating from v1.0.0 keeps your set-up game (the setup only runs again when the game's patch changes).
+
 ## v1.0.0 (2026-12-17)
 - First release: MARVEL Cosmic Invasion (Steam, with its Linux files) on the RG353V (ArkOS 2.0, PortMaster 2026.11),
   set up on the handheld from the player's own copy (check, patch, texture conversion, intro video, LLVM compile on the

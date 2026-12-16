@@ -6,9 +6,10 @@
 # 3. converts the textures for the handheld's GPU and memory (ASTC 4x4 / 8-bit palette indexes; astcenc), in place,
 # 4. re-encodes the intro video to 640x360 (the system's ffmpeg, if it has Theora; otherwise the original stays),
 # 5. compiles the game for the handheld with LLVM (install/aot: Mono's LLVM opt/llc, binutils as/ld).
-# Done when gamedata/.ci-setup holds this port's VERSION; a new port version runs it again (your saves stay).
+# Done when gamedata/.ci-setup holds install/setup-version; a port version that changes the game's patch runs it again
+# (your saves stay).
 # Each step leaves its own mark, so a stopped setup goes on where it stopped.
-G="$GAMEDIR/gamedata"; I="$GAMEDIR/install"; VER=$(cat "$GAMEDIR/VERSION" 2>/dev/null)
+G="$GAMEDIR/gamedata"; I="$GAMEDIR/install"; VER=$(cat "$I/setup-version" 2>/dev/null)   # changes only when the setup's result changes
 LOG="$GAMEDIR/setup.log"
 say() { echo "$*"; echo "$*" > /dev/tty1 2>/dev/null; }
 fail() { say ""; say "Setup stopped: $*"; say "Details: ports/cosmicinvasion/setup.log"; sleep 12; exit 1; }
@@ -18,7 +19,7 @@ marked() { [ -f "$G/.ci-$1" ]; }
 [ -f "$G/.ci-setup" ] && [ "$(cat "$G/.ci-setup")" = "$VER" ] && exit 0
 
 printf "\033c" > /dev/tty1 2>/dev/null
-say "MARVEL Cosmic Invasion port $VER: setting up (first start)"
+say "MARVEL Cosmic Invasion port $(cat "$GAMEDIR/VERSION" 2>/dev/null): setting up (first start)"
 say "This takes about an hour, only once. Keep the handheld plugged in."
 say ""
 echo "=== setup $VER $(date)" >> "$LOG"

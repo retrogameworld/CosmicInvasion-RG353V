@@ -7,6 +7,9 @@ MARVEL Cosmic Invasion for the RG353V (PortMaster port), https://github.com/retr
 2. Start "MARVEL Cosmic Invasion" from Ports. The first start checks, patches, converts and compiles the game
    (about an hour, once; keep the handheld plugged in). No game files are included.
 
+3. Your DLC (optional): run dlccheck/ci-dlccheck.exe (or ci-dlccheck-linux on Linux) in your game folder on your PC
+   with Steam running; copy the ci-dlc.txt it writes into gamedata/. The port then unlocks the DLC you own.
+
 Problems on the first start are explained on screen and in setup.log. Saves are in savedata/.
 Fights: Y attack, B jump, X power attack, A special, R1 dodge / block / parry (remap in Options > Customize Controls).
 Menus: A confirm, B back. Start pause. Cheats: Select + L1.

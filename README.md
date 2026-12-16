@@ -10,8 +10,10 @@ fills the handheld's screen, with the handheld's buttons, at about 60 fps.
 first start the port checks your copy, patches it, converts its textures for the handheld and compiles it (about an
 hour, once). Please support the developers: buy the game on Steam.
 
-## What's new in v1.0.0 (2026-12-17)
-- First release, tested on the RG353V (ArkOS 2.0, PortMaster 2026.11).
+## What's new in v1.0.1 (2026-12-17)
+- **Your DLC:** an optional check (`ci-dlccheck`, run once on your PC with Steam) tells the port which DLC your Steam
+  account owns, and the port unlocks exactly those. See [Your DLC](#your-dlc).
+- Coming from v1.0.0: unzip over it; the game is not set up again.
 
 ## What the port changes
 
@@ -28,9 +30,9 @@ hour, once). Please support the developers: buy the game on Steam.
 The game itself is unchanged: its stages, saves, music and sounds. Every change to its code is in
 `tools/patcher/Program.cs` (the patch steps, one comment each) and `tools/CiHelpers/` (the port's own code).
 
-**DLC:** the DLC's data is part of the base game's files, and only Steam knows who bought it. The port's Steam
-stand-in reports the base game only, so **paid DLC stays locked** in this port (Cyclops & The Thing, The Siege of
-Castle Doom, and others).
+**DLC:** the DLC's data is part of the base game's files, and only Steam knows who bought it. So the port unlocks
+the DLC you own after an optional one-time check with your own Steam (see [Your DLC](#your-dlc)); without it the
+DLC stays locked.
 
 ## Requirements
 - **MARVEL Cosmic Invasion from Steam** (app 2753970), the current version, **with its Linux files**: `Game.exe`,
@@ -73,7 +75,8 @@ Linux `FNA.dll`.)
 4. **Start MARVEL Cosmic Invasion** from Ports. The first start shows the setup on screen: it checks your copy,
    patches it, converts the textures (the longest step), re-encodes the intro video and compiles the game for the
    handheld (about an hour in all; leave it plugged in). Then the game starts. Later starts go straight into the game.
-5. **The Ports menu picture** is added when you leave the game the first time: EmulationStation restarts once (a few
+5. **Your DLC** (optional): see [Your DLC](#your-dlc).
+6. **The Ports menu picture** is added when you leave the game the first time: EmulationStation restarts once (a few
    seconds) to show it. (Installed through PortMaster, the picture comes from `cosmicinvasion/gameinfo.xml` anyway.)
 
 If something is wrong (no game, another version, the Linux files missing) the screen says so;
@@ -81,7 +84,21 @@ If something is wrong (no game, another version, the Linux files missing) the sc
 original `Game.exe`, `ParisEngine.dll` and `FNA.dll` are kept in `cosmicinvasion/install/original/`, and the game's own
 copies of the Mono libraries (PortMaster's Mono brings its own) in `cosmicinvasion/install/unused/`. The textures
 and the intro video are converted in place: to set the game up again from scratch, copy the game files again. Your
-saves are in `cosmicinvasion/savedata/`; a new port version runs the setup again (only the quick steps) and keeps them.
+saves are in `cosmicinvasion/savedata/`; a new port version runs the setup again (only the quick steps) and keeps them; a version that doesn't change the game's patch (like v1.0.1) skips the setup.
+
+## Your DLC
+MARVEL Cosmic Invasion's DLC (**Cyclops & The Thing**, **The Siege of Castle Doom**) comes inside the base game's
+files; Steam decides who may play it. The handheld has no Steam, so the port asks you to check once, on your PC:
+
+1. Copy `cosmicinvasion/dlccheck/ci-dlccheck.exe` (Windows) or `ci-dlccheck-linux` (Linux / Steam Deck) from the zip into
+   your **MARVEL Cosmic Invasion game folder on the PC** (the one with `steam_api64.dll`, or `lib64/` on Linux).
+2. **Start Steam** and sign in with the account that owns the game, then run the tool there (double-click on Windows;
+   on Linux run `./ci-dlccheck-linux` in a terminal in that folder). It asks Steam, the same way the game does, which DLC
+   your account owns, and shows the answer. (Windows may warn about an unknown program: More info > Run anyway.)
+3. It writes **`ci-dlc.txt`** next to it. Copy that file into **`ports/cosmicinvasion/gamedata/`** on the handheld.
+
+The next start unlocks the DLC Steam listed for your account. No file, or an edited one: the DLC stays locked. The
+tool only reads your Steam account's ownership; it sends nothing anywhere. Source: `tools/dlccheck/ci-dlccheck.c`.
 
 ## Playing
 | | |
@@ -110,7 +127,7 @@ for 64-bit ARM:
   (`tools/stubs`; the game needs neither on the handheld).
 
 ## Building from source
-`tools/` has the patcher (`patcher/`, .NET: `dotnet build -f net472` for the handheld's Mono), the port's code
+`tools/` has the DLC check (`dlccheck/`, plain C: mingw for Windows, gcc for Linux), the patcher (`patcher/`, .NET: `dotnet build -f net472` for the handheld's Mono), the port's code
 (`CiHelpers/`, built against your copy of the game: `dotnet build -p:GameDir=<your game folder>`), the stand-ins
 (`stubs/`, an aarch64 gcc; the symbol lists come from your copy's `lib64/` libraries), the FNA3D / SDL3 patches
 (`patches/`, applied to FNA3D 25.03 and SDL 3.2.8) and the first x86 texture converter and AOT script (`scripts/`).

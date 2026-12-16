@@ -59,7 +59,7 @@ export MONO_IOMAP=all
 
 # First start (and after a port update): check your game copy, patch, convert and compile it for the handheld.
 # Stops here with a message on screen if the game is missing or another version. Full clock while it works.
-if [ ! -f "$GAMEDIR/gamedata/.ci-setup" ] || [ "$(cat "$GAMEDIR/gamedata/.ci-setup")" != "$(cat "$GAMEDIR/VERSION")" ]; then
+if [ ! -f "$GAMEDIR/gamedata/.ci-setup" ] || [ "$(cat "$GAMEDIR/gamedata/.ci-setup")" != "$(cat "$GAMEDIR/install/setup-version")" ]; then
   SGOV=$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor 2>/dev/null)
   echo performance | $ESUDO tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor > /dev/null 2>&1
   GAMEDIR="$GAMEDIR" bash "$GAMEDIR/install/setup.sh"; SETUP_RC=$?

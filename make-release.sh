@@ -14,7 +14,7 @@ PY=""; for p in python3 python; do "$p" -c "import zipfile" >/dev/null 2>&1 && {
 (cd "$HERE/port" && "$PY" - "$ZIP" <<'PY'
 import os, sys, zipfile, stat
 out = sys.argv[1]
-EXEC = {"opt", "llc", "as", "ld", "astcenc-neon"}
+EXEC = {"opt", "llc", "as", "ld", "astcenc-neon", "ci-dlccheck-linux"}
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
     for root, dirs, files in os.walk("."):
         dirs.sort()

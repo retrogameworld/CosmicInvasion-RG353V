@@ -1,6 +1,6 @@
 What the MARVEL Cosmic Invasion port ships, and under which licence
 ===================================================================
-The port's own files (launcher, setup, patcher, CiHelpers.dll, Steam/EOS stand-ins): MIT, see LICENSE in the
+The port's own files (launcher, setup, patcher, CiHelpers.dll, Steam/EOS stand-ins, dlccheck/): MIT, see LICENSE in the
 repository (https://github.com/retrogameworld/CosmicInvasion-RG353V; source in tools/).
 
 Bundled third-party parts:
