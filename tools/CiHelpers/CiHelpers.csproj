@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- your copy of the game's files (Game.exe, ParisEngine.dll, FNA.dll, Ionic.Zlib.dll) -->
+    <GameDir Condition="'$(GameDir)' == ''">../game</GameDir>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>CiHelpers</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup><Reference Include="FNA"><HintPath>$(GameDir)/FNA.dll</HintPath><Private>false</Private></Reference><Reference Include="Ionic.Zlib"><HintPath>$(GameDir)/Ionic.Zlib.dll</HintPath><Private>false</Private></Reference><Reference Include="System" /><Reference Include="ParisEngine"><HintPath>$(GameDir)/ParisEngine.dll</HintPath><Private>false</Private></Reference></ItemGroup>
+</Project>

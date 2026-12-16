@@ -1,0 +1,9 @@
+Copy everything from your MARVEL Cosmic Invasion game folder (Steam) into this folder, as it is:
+Game.exe, ParisEngine.dll, ParisSerializers.dll, FNA.dll, FNA.dll.config, the Content folder and the rest.
+The port needs the game's Linux files (FNA.dll, FNA.dll.config, ParisEngine.dll.config):
+- Linux / Steam Deck: Steam > Library > MARVEL Cosmic Invasion > Manage > Browse local files: copy that folder.
+- Windows / Mac: Steam console (steam://open/console), then
+      download_depot 2753970 2753971      (the game: Game.exe, Content, ...)
+      download_depot 2753970 2753972      (the Linux files: FNA.dll, ...)
+  and copy both downloaded folders' contents in here (see "Getting the game files" in the README).
+The first start of the port then sets the game up (about an hour, once).

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<gameList>
+  <game>
+    <path>./MARVEL Cosmic Invasion.sh</path>
+    <name>MARVEL Cosmic Invasion</name>
+    <desc>MARVEL Cosmic Invasion, the beat 'em up by Tribute Games: the game's own .NET code on PortMaster's Mono, in a 4:3 picture that fills the screen, at 60 fps, with the handheld's buttons and a cheats menu (Select + L1). Needs your own copy of the game (Steam) in cosmicinvasion/gamedata/: the first start sets it up.</desc>
+    <image>./images/MARVEL Cosmic Invasion.png</image>
+    <developer>Tribute Games</developer>
+    <publisher>Dotemu</publisher>
+    <genre>Action, Beat 'em up</genre>
+    <players>1-4</players>
+  </game>
+</gameList>
